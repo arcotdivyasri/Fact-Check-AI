@@ -6,16 +6,79 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ==========================================================================
+   FACTCHECK AI — Vibrant Modern Pastel Design Tokens
+   Coordinated 5-hue system: Periwinkle · Lavender · Rose · Mint · Peach/Butter
+   CSS-only theme transformation: zero pure white, zero dark theme, zero neon.
+   ========================================================================== */
+:root {
+  /* Core pastel hues */
+  --fc-periwinkle: #b9c9f5;
+  --fc-lavender: #c9b8f0;
+  --fc-rose: #f3bfd0;
+  --fc-mint: #a9dfd0;
+  --fc-peach: #f6d69a;
+  --fc-butter: #f7eab5;
+
+  /* Soft mid-pastel surface shades (all clearly colored, never white) */
+  --fc-periwinkle-soft: #cfd9f8;
+  --fc-periwinkle-mist: #dce4fb;
+  --fc-lavender-soft: #d9cdf5;
+  --fc-lavender-mist: #e5ddf9;
+  --fc-rose-soft: #f6cedc;
+  --fc-rose-mist: #f9dde6;
+  --fc-mint-soft: #bee8dc;
+  --fc-mint-mist: #d2f0e7;
+  --fc-peach-soft: #f8e0b3;
+  --fc-peach-mist: #fae9c9;
+
+  /* Harmonious tinted borders */
+  --fc-border-periwinkle: #95ace8;
+  --fc-border-lavender: #b29ce6;
+  --fc-border-rose: #e39bb4;
+  --fc-border-mint: #76c9b2;
+  --fc-border-peach: #e4b96c;
+  --fc-border-soft: #a3aee0;
+
+  /* Readable ink & focus ring tokens */
+  --fc-ink: #0f172a;
+  --fc-ink-body: #1e293b;
+  --fc-ink-muted: #334155;
+  --fc-ink-subtle: #475569;
+  --fc-focus-ring: #5b6ee1;
+  --fc-focus-halo: rgba(201, 184, 240, 0.78);
+
+  /* Soft colored shadows */
+  --fc-shadow-periwinkle: rgba(125, 148, 224, 0.42);
+  --fc-shadow-lavender: rgba(160, 134, 222, 0.42);
+  --fc-shadow-rose: rgba(226, 150, 178, 0.42);
+  --fc-shadow-mint: rgba(112, 198, 174, 0.42);
+  --fc-shadow-peach: rgba(228, 182, 102, 0.42);
+
+  /* Whole-app animated pastel gradient */
+  --fc-canvas-gradient:
+    radial-gradient(circle at 12% 14%, rgba(243, 191, 208, 0.72) 0%, transparent 46%),
+    radial-gradient(circle at 86% 10%, rgba(169, 223, 208, 0.74) 0%, transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(246, 214, 154, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 16% 82%, rgba(185, 201, 245, 0.78) 0%, transparent 46%),
+    linear-gradient(125deg, #b9c9f5 0%, #c9b8f0 24%, #f3bfd0 50%, #f6d69a 74%, #a9dfd0 100%);
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f0f2fa;
-    color: #0f172a;
+    background-color: var(--fc-periwinkle);
+    color: var(--fc-ink);
     overflow-x: hidden;
   }
 
   body {
-    background-color: #f0f2fa;
+    background-color: var(--fc-periwinkle);
+    background-image: var(--fc-canvas-gradient);
+    background-size: 200% 200%;
+    background-attachment: fixed;
+    animation: fc-bg-drift 26s ease-in-out infinite alternate;
+    color: var(--fc-ink);
     overflow-x: hidden;
     min-height: 100vh;
   }
@@ -23,34 +86,525 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    color: var(--fc-ink);
   }
 }
 
+/* ==========================================================================
+   Whole-App Animated Multi-Colour Pastel Background
+   Unlayered rules override Tailwind v4 @layer utilities cleanly.
+   ========================================================================== */
+html,
+body,
+.min-h-screen.bg-\[\#F0F2FA\],
+.bg-\[\#F0F2FA\] {
+  background-color: var(--fc-lavender);
+  background-image: var(--fc-canvas-gradient);
+  background-size: 200% 200%;
+  background-attachment: fixed;
+  animation: fc-bg-drift 26s ease-in-out infinite alternate;
+}
+
+::selection {
+  background-color: var(--fc-peach);
+  color: var(--fc-ink);
+}
+
+/* ==========================================================================
+   Header & Footer Navigation
+   Distinct translucent pastel gradients with soft blur & tinted borders
+   ========================================================================== */
+header,
+.bg-\[\#F0EFF8\]\/95 {
+  background-color: rgba(185, 201, 245, 0.86);
+  background-image: linear-gradient(
+    90deg,
+    rgba(185, 201, 245, 0.90) 0%,
+    rgba(201, 184, 240, 0.88) 38%,
+    rgba(243, 191, 208, 0.86) 72%,
+    rgba(246, 214, 154, 0.84) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(154, 134, 214, 0.52);
+  box-shadow: 0 6px 22px -12px var(--fc-shadow-lavender);
+}
+
+footer,
+.bg-\[\#F0EFF8\] {
+  background-color: rgba(169, 223, 208, 0.82);
+  background-image: linear-gradient(
+    90deg,
+    rgba(169, 223, 208, 0.82) 0%,
+    rgba(185, 201, 245, 0.82) 45%,
+    rgba(201, 184, 240, 0.82) 76%,
+    rgba(246, 214, 154, 0.80) 100%
+  );
+  border-top-color: rgba(124, 186, 178, 0.55);
+  box-shadow: 0 -6px 22px -14px var(--fc-shadow-mint);
+}
+
+/* ==========================================================================
+   Content Sections & Verification Input Container
+   Harmonious pastel variety across sections (not uniform lavender)
+   ========================================================================== */
+.bg-\[\#F3F0FA\] {
+  background-color: var(--fc-lavender-soft);
+  background-image: linear-gradient(
+    145deg,
+    var(--fc-lavender-soft) 0%,
+    var(--fc-periwinkle-soft) 52%,
+    var(--fc-rose-mist) 100%
+  );
+  border-color: var(--fc-border-lavender);
+  box-shadow: 0 10px 28px -18px var(--fc-shadow-lavender);
+}
+
+/* Verification input form: welcoming multi-hue pastel blend */
+form.bg-\[\#F3F0FA\],
+form.fc-card-soft {
+  background-color: var(--fc-periwinkle-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-periwinkle-soft) 0%,
+    var(--fc-lavender-soft) 40%,
+    var(--fc-rose-soft) 74%,
+    var(--fc-peach-soft) 100%
+  );
+  border-color: var(--fc-border-periwinkle);
+  box-shadow:
+    0 16px 36px -20px var(--fc-shadow-lavender),
+    inset 0 1px 0 rgba(247, 234, 181, 0.55);
+}
+
+/* Give consecutive sections distinct pastel personality */
+main section.bg-\[\#F3F0FA\]:nth-of-type(even) {
+  background-color: var(--fc-mint-soft);
+  background-image: linear-gradient(
+    145deg,
+    var(--fc-mint-soft) 0%,
+    var(--fc-periwinkle-soft) 54%,
+    var(--fc-peach-mist) 100%
+  );
+  border-color: var(--fc-border-mint);
+}
+
+/* ==========================================================================
+   Cards, Panels & Nested Surfaces
+   Varied pastel tints across cards while keeping crisp contrast
+   ========================================================================== */
+.bg-\[\#F5F5FC\] {
+  background-color: var(--fc-periwinkle-mist);
+  background-image: linear-gradient(
+    155deg,
+    var(--fc-periwinkle-mist) 0%,
+    var(--fc-lavender-mist) 58%,
+    var(--fc-rose-mist) 100%
+  );
+  border-color: var(--fc-border-soft);
+  box-shadow: 0 8px 24px -16px var(--fc-shadow-periwinkle);
+}
+
+/* Sibling panel sections cycle gently through mint, peach, rose, and periwinkle */
+main section.bg-\[\#F5F5FC\]:nth-of-type(4n+1) {
+  background-color: var(--fc-mint-mist);
+  background-image: linear-gradient(
+    145deg,
+    var(--fc-mint-mist) 0%,
+    var(--fc-periwinkle-mist) 64%,
+    var(--fc-lavender-mist) 100%
+  );
+  border-color: var(--fc-border-mint);
+}
+
+main section.bg-\[\#F5F5FC\]:nth-of-type(4n+2) {
+  background-color: var(--fc-peach-mist);
+  background-image: linear-gradient(
+    145deg,
+    var(--fc-peach-mist) 0%,
+    var(--fc-butter) 48%,
+    var(--fc-rose-mist) 100%
+  );
+  border-color: var(--fc-border-peach);
+}
+
+main section.bg-\[\#F5F5FC\]:nth-of-type(4n+3) {
+  background-color: var(--fc-rose-mist);
+  background-image: linear-gradient(
+    145deg,
+    var(--fc-rose-mist) 0%,
+    var(--fc-lavender-soft) 56%,
+    var(--fc-periwinkle-mist) 100%
+  );
+  border-color: var(--fc-border-rose);
+}
+
+/* Evidence Source Cards cycle softly across the coordinated palette */
+article.fc-card:nth-child(4n+1) {
+  background-color: var(--fc-periwinkle-mist);
+  background-image: linear-gradient(145deg, var(--fc-periwinkle-soft) 0%, var(--fc-lavender-mist) 100%);
+  border-color: var(--fc-border-periwinkle);
+}
+
+article.fc-card:nth-child(4n+2) {
+  background-color: var(--fc-mint-mist);
+  background-image: linear-gradient(145deg, var(--fc-mint-soft) 0%, var(--fc-periwinkle-mist) 100%);
+  border-color: var(--fc-border-mint);
+}
+
+article.fc-card:nth-child(4n+3) {
+  background-color: var(--fc-peach-mist);
+  background-image: linear-gradient(145deg, var(--fc-peach-soft) 0%, var(--fc-butter) 100%);
+  border-color: var(--fc-border-peach);
+}
+
+article.fc-card:nth-child(4n+4) {
+  background-color: var(--fc-rose-mist);
+  background-image: linear-gradient(145deg, var(--fc-rose-soft) 0%, var(--fc-lavender-mist) 100%);
+  border-color: var(--fc-border-rose);
+}
+
+/* ==========================================================================
+   Tab Rails, Active Tabs, Icon Tiles & Voice Mic Button
+   ========================================================================== */
+.bg-\[\#E7E6F4\] {
+  background-color: var(--fc-lavender);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-periwinkle) 0%,
+    var(--fc-lavender) 52%,
+    var(--fc-rose) 100%
+  );
+  border-color: var(--fc-border-lavender);
+}
+
+/* Active tab highlight stands out crisply without turning white */
+.fc-tab.bg-\[\#F5F5FC\] {
+  background-color: var(--fc-peach-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach-soft) 0%,
+    var(--fc-butter) 48%,
+    var(--fc-mint-soft) 100%
+  );
+  color: var(--fc-ink);
+  border: 1px solid var(--fc-border-peach);
+  box-shadow: 0 4px 12px -4px var(--fc-shadow-peach);
+}
+
+.bg-\[\#E8E7F5\] {
+  background-color: var(--fc-rose-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-rose-soft) 0%,
+    var(--fc-lavender-soft) 100%
+  );
+  border-color: var(--fc-border-rose);
+}
+
+/* Neutral verdict card, thumbnail frame & disabled input */
+.bg-\[\#EAE9F6\] {
+  background-color: var(--fc-periwinkle);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-periwinkle) 0%,
+    var(--fc-lavender) 56%,
+    var(--fc-lavender-mist) 100%
+  );
+  border-color: var(--fc-border-periwinkle);
+}
+
+.disabled\:bg-\[\#EAE9F6\]:disabled {
+  background-color: #cfc6e8;
+  background-image: none;
+  color: var(--fc-ink-muted);
+}
+
+/* ==========================================================================
+   Text Inputs, Search Field, Image Upload Area & OCR / Empty Boxes
+   ========================================================================== */
+.bg-\[\#F1F4FA\] {
+  background-color: var(--fc-periwinkle-mist);
+  background-image: linear-gradient(
+    180deg,
+    #dce5fc 0%,
+    #e2dbf9 100%
+  );
+  border-color: var(--fc-border-periwinkle);
+}
+
+.fc-input,
+textarea.bg-\[\#F1F4FA\],
+input.bg-\[\#F1F4FA\] {
+  background-color: #dfe7fc;
+  background-image: linear-gradient(
+    145deg,
+    #dde6fc 0%,
+    #e4dcf9 58%,
+    #e0f1ed 100%
+  );
+  border-color: var(--fc-border-periwinkle);
+  color: var(--fc-ink);
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    background-image 220ms ease;
+}
+
+.fc-input::placeholder,
+textarea::placeholder,
+input::placeholder {
+  color: var(--fc-ink-subtle);
+  opacity: 0.9;
+}
+
+.fc-input:hover:not(:disabled) {
+  border-color: var(--fc-border-lavender);
+  background-color: var(--fc-butter);
+  background-image: linear-gradient(
+    145deg,
+    #d6e2fc 0%,
+    #f6e9c8 62%,
+    #d3f1e8 100%
+  );
+  box-shadow: 0 6px 16px -10px var(--fc-shadow-periwinkle);
+}
+
+.fc-input:focus,
+.fc-input:focus-visible {
+  outline: none;
+  border-color: var(--fc-focus-ring);
+  background-color: var(--fc-mint-mist);
+  background-image: linear-gradient(
+    145deg,
+    #d4eff0 0%,
+    #dce4fb 52%,
+    #fae9c9 100%
+  );
+  box-shadow:
+    0 0 0 3px var(--fc-focus-ring),
+    0 0 0 6px var(--fc-focus-halo);
+}
+
+/* OCR preformatted text block */
+pre.bg-\[\#F1F4FA\] {
+  background-color: var(--fc-mint-mist);
+  background-image: linear-gradient(
+    145deg,
+    var(--fc-mint-mist) 0%,
+    var(--fc-periwinkle-mist) 62%,
+    var(--fc-peach-mist) 100%
+  );
+  border-color: var(--fc-border-mint);
+}
+
+/* Image upload dropzone */
+.fc-dropzone {
+  background-color: var(--fc-mint-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-mint-soft) 0%,
+    var(--fc-periwinkle-soft) 50%,
+    var(--fc-lavender-soft) 100%
+  );
+  border-color: var(--fc-border-mint);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    background-image 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.fc-dropzone:hover {
+  transform: translateY(-2px);
+  border-color: var(--fc-border-rose);
+  background-color: var(--fc-peach-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach-soft) 0%,
+    var(--fc-rose-soft) 48%,
+    var(--fc-periwinkle-soft) 100%
+  );
+  box-shadow:
+    0 12px 26px -14px var(--fc-shadow-rose),
+    0 0 0 2px rgba(243, 191, 208, 0.6);
+}
+
+.fc-dropzone:focus-visible {
+  outline: 3px solid var(--fc-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--fc-focus-ring);
+  background-color: var(--fc-peach-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-butter) 0%,
+    var(--fc-mint-soft) 55%,
+    var(--fc-periwinkle-soft) 100%
+  );
+  box-shadow: 0 0 0 6px var(--fc-focus-halo);
+}
+
+/* ==========================================================================
+   Verdict Cards, Evidence Basis Callouts & Semantic Alerts
+   Rich, distinguishable pastel washes matching verdict meaning
+   ========================================================================== */
+/* TRUE verdict card — Mint + Butter Yellow */
+.bg-emerald-50\/90,
+.bg-emerald-50\/85 {
+  background-color: var(--fc-mint);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-mint) 0%,
+    var(--fc-mint-soft) 54%,
+    var(--fc-butter) 100%
+  );
+  border-color: var(--fc-border-mint);
+  box-shadow: 0 14px 32px -18px var(--fc-shadow-mint);
+}
+
+/* MISLEADING verdict card — Warm Peach + Butter Yellow + touch of Rose */
+.bg-amber-50\/90,
+.bg-amber-50\/85 {
+  background-color: var(--fc-peach);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach) 0%,
+    var(--fc-butter) 52%,
+    var(--fc-rose-soft) 100%
+  );
+  border-color: var(--fc-border-peach);
+  box-shadow: 0 14px 32px -18px var(--fc-shadow-peach);
+}
+
+/* FALSE verdict card — Muted Rose + Warm Peach */
+.bg-red-50\/90,
+.bg-red-50\/85 {
+  background-color: var(--fc-rose);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-rose) 0%,
+    var(--fc-rose-soft) 55%,
+    var(--fc-peach-soft) 100%
+  );
+  border-color: var(--fc-border-rose);
+  box-shadow: 0 14px 32px -18px var(--fc-shadow-rose);
+}
+
+/* Soft semantic callouts & Most Relevant Source boxes */
+.bg-\[\#EFF7F3\],
+.bg-emerald-50,
+.bg-emerald-50\/55,
+.bg-emerald-50\/45,
+.bg-emerald-50\/35 {
+  background-color: var(--fc-mint-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-mint-soft) 0%,
+    var(--fc-mint-mist) 60%,
+    var(--fc-peach-mist) 100%
+  );
+  border-color: var(--fc-border-mint);
+}
+
+.bg-\[\#F9F2E8\],
+.bg-amber-50,
+.bg-amber-50\/45 {
+  background-color: var(--fc-peach-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach-soft) 0%,
+    var(--fc-butter) 58%,
+    var(--fc-rose-mist) 100%
+  );
+  border-color: var(--fc-border-peach);
+}
+
+.bg-red-50,
+.bg-red-50\/55,
+.bg-red-50\/45 {
+  background-color: var(--fc-rose-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-rose-soft) 0%,
+    var(--fc-rose-mist) 60%,
+    var(--fc-peach-mist) 100%
+  );
+  border-color: var(--fc-border-rose);
+}
+
+.bg-blue-50\/70,
+.bg-blue-50\/55 {
+  background-color: var(--fc-periwinkle-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-periwinkle-soft) 0%,
+    var(--fc-periwinkle) 58%,
+    var(--fc-lavender-soft) 100%
+  );
+  border-color: var(--fc-border-periwinkle);
+}
+
+/* ==========================================================================
+   Harmonized Borders, Dividers & Readable Muted Text
+   ========================================================================== */
+.border-slate-200 {
+  border-color: rgba(139, 152, 214, 0.58);
+}
+
+.border-slate-300 {
+  border-color: rgba(119, 134, 204, 0.72);
+}
+
+.divide-slate-200 > :not(:last-child) {
+  border-color: rgba(139, 152, 214, 0.45);
+}
+
+/* Deepen light grey text subtly so every label passes contrast on pastel hues */
+.text-slate-400 {
+  color: var(--fc-ink-subtle);
+}
+
+.text-slate-500 {
+  color: var(--fc-ink-muted);
+}
+
+.text-slate-600 {
+  color: var(--fc-ink-body);
+}
+
+/* ==========================================================================
+   Typography & Utilities
+   ========================================================================== */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* ==========================================================================
+   Keyframes — Smooth, Gentle, Colourful Pastel Motion (Zero White Flashes)
+   ========================================================================== */
+@keyframes fc-bg-drift {
+  0% {
+    background-position: 0% 20%;
+  }
+  50% {
+    background-position: 100% 80%;
+  }
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
 @keyframes fc-dot-pulse {
   0%, 80%, 100% {
-    opacity: 0.35;
+    opacity: 0.42;
     transform: translateY(0) scale(0.9);
   }
   40% {
     opacity: 1;
-    transform: translateY(-3px) scale(1.1);
+    transform: translateY(-3px) scale(1.12);
   }
-}
-
-.fc-dot {
-  animation: fc-dot-pulse 1.15s ease-in-out infinite;
-}
-
-.fc-dot:nth-child(2) {
-  animation-delay: 0.18s;
-}
-
-.fc-dot:nth-child(3) {
-  animation-delay: 0.36s;
 }
 
 @keyframes fc-fade-up {
@@ -68,17 +622,19 @@
   0% {
     opacity: 0.01;
     transform: translateY(12px) scale(0.96);
-    box-shadow: 0 0 0 0 rgba(199, 210, 254, 0);
+    box-shadow: 0 0 0 0 rgba(201, 184, 240, 0);
   }
   65% {
     opacity: 1;
-    transform: translateY(0) scale(1.008);
-    box-shadow: 0 14px 32px -12px rgba(165, 180, 252, 0.48), 0 0 0 4px rgba(224, 231, 255, 0.65);
+    transform: translateY(0) scale(1.01);
+    box-shadow:
+      0 18px 36px -14px var(--fc-shadow-lavender),
+      0 0 0 5px rgba(243, 191, 208, 0.58);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    box-shadow: 0 4px 16px -8px rgba(148, 163, 184, 0.28);
+    box-shadow: 0 14px 32px -18px var(--fc-shadow-periwinkle);
   }
 }
 
@@ -89,7 +645,7 @@
   }
   70% {
     opacity: 1;
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
   100% {
     opacity: 1;
@@ -100,7 +656,7 @@
 @keyframes fc-ring-enter {
   0% {
     opacity: 0.01;
-    transform: scale(0.88);
+    transform: scale(0.86);
   }
   70% {
     opacity: 1;
@@ -122,20 +678,29 @@
 }
 
 @keyframes fc-stage-breathe {
-  0%, 100% {
-    background-color: #eef2ff;
+  0% {
+    background-color: var(--fc-periwinkle-soft);
   }
   50% {
-    background-color: #e0f2fe;
+    background-color: var(--fc-mint-soft);
+  }
+  100% {
+    background-color: var(--fc-rose-soft);
   }
 }
 
 @keyframes fc-skeleton-pastel {
-  0%, 100% {
-    background-color: #eef2ff;
+  0% {
+    background-color: var(--fc-periwinkle);
   }
-  50% {
-    background-color: #e0f2fe;
+  33% {
+    background-color: var(--fc-lavender);
+  }
+  66% {
+    background-color: var(--fc-rose);
+  }
+  100% {
+    background-color: var(--fc-mint);
   }
 }
 
@@ -146,6 +711,30 @@
   100% {
     transform: translateX(260%);
   }
+}
+
+@keyframes fc-btn-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ==========================================================================
+   Animation Classes (Already Wired to Existing Components)
+   ========================================================================== */
+.fc-dot {
+  animation: fc-dot-pulse 1.15s ease-in-out infinite;
+}
+
+.fc-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.fc-dot:nth-child(3) {
+  animation-delay: 0.36s;
 }
 
 .fc-enter {
@@ -168,21 +757,39 @@
   animation: fc-badge-pop 520ms cubic-bezier(0.34, 1.4, 0.64, 1) 140ms both;
 }
 
+/* Confidence ring aura backdrop */
 .fc-ring-in {
   animation: fc-ring-enter 680ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+  padding: 6px;
+  border-radius: 18px;
+  background-image: radial-gradient(
+    circle at 50% 42%,
+    rgba(247, 234, 181, 0.56) 0%,
+    rgba(201, 184, 240, 0.34) 52%,
+    transparent 76%
+  );
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.fc-ring-in:hover {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Loading States, Progress Track & Skeleton Shimmer
+   Vibrant multi-pastel shimmer — zero white flash
+   ========================================================================== */
 .fc-progress-shimmer {
   background-image: linear-gradient(
     90deg,
-    #dbeafe 0%,
-    #e0e7ff 24%,
-    #d1fae5 48%,
-    #ffedd5 72%,
-    #e0f2fe 88%,
-    #dbeafe 100%
+    var(--fc-periwinkle) 0%,
+    var(--fc-lavender) 22%,
+    var(--fc-rose) 44%,
+    var(--fc-peach) 66%,
+    var(--fc-mint) 86%,
+    var(--fc-periwinkle) 100%
   );
-  background-size: 220% 100%;
+  background-size: 240% 100%;
   animation: fc-soft-shimmer 2.1s ease-in-out infinite;
 }
 
@@ -196,108 +803,149 @@
   content: '';
   position: absolute;
   inset: 0;
-  width: 45%;
+  width: 48%;
   background: linear-gradient(
     90deg,
-    rgba(219, 234, 254, 0) 0%,
-    rgba(224, 231, 255, 0.72) 45%,
-    rgba(209, 250, 229, 0.65) 70%,
-    rgba(219, 234, 254, 0) 100%
+    rgba(185, 201, 245, 0) 0%,
+    rgba(246, 214, 154, 0.62) 38%,
+    rgba(243, 191, 208, 0.68) 65%,
+    rgba(169, 223, 208, 0) 100%
   );
   animation: fc-fill-sheen 1.85s ease-in-out infinite;
 }
 
 .fc-stage-active {
-  animation: fc-stage-breathe 2.2s ease-in-out infinite;
-  box-shadow: inset 3px 0 0 #93c5fd;
+  animation: fc-stage-breathe 2.8s ease-in-out infinite alternate;
+  box-shadow: inset 4px 0 0 #6f86e6;
 }
 
 .fc-skeleton {
-  animation: fc-skeleton-pastel 1.8s ease-in-out infinite;
+  animation: fc-skeleton-pastel 2.4s ease-in-out infinite alternate;
 }
 
+/* ==========================================================================
+   Mouse & Keyboard Interactions — Buttons, Tabs, Cards, Rows, Navigation
+   ========================================================================== */
 .fc-btn {
   transition:
-    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    background-image 220ms ease,
+    border-color 200ms ease,
     color 180ms ease,
-    box-shadow 200ms ease;
+    box-shadow 220ms ease;
 }
 
 .fc-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow:
-    0 8px 18px -6px rgba(147, 197, 253, 0.58),
-    0 0 0 1px rgba(199, 210, 254, 0.7);
+    0 10px 22px -8px var(--fc-shadow-lavender),
+    0 0 0 2px rgba(243, 191, 208, 0.65);
 }
 
 .fc-btn:active:not(:disabled) {
   transform: translateY(0) scale(0.96);
-  box-shadow: 0 2px 8px -3px rgba(147, 197, 253, 0.45);
+  box-shadow: 0 3px 10px -4px var(--fc-shadow-periwinkle);
 }
 
-.fc-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px #c7d2fe;
+/* Primary action buttons keep strong dark contrast + gentle pastel glow on hover */
+button.bg-\[\#1D4ED8\]:hover:not(:disabled),
+a.bg-\[\#1D4ED8\]:hover {
+  background-image: linear-gradient(125deg, #1d4ed8 0%, #3730a3 55%, #1e40af 100%);
+  background-size: 180% 100%;
+  animation: fc-btn-gradient-shift 2s ease-in-out infinite alternate;
+  box-shadow:
+    0 10px 24px -8px rgba(79, 70, 229, 0.58),
+    0 0 0 3px rgba(201, 184, 240, 0.72);
+}
+
+.fc-btn-soft {
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-lavender-mist) 0%,
+    var(--fc-periwinkle-mist) 100%
+  );
+  border-color: var(--fc-border-lavender);
 }
 
 .fc-btn-soft:hover:not(:disabled) {
-  background-color: #eef2ff;
-  border-color: #c7d2fe;
-  box-shadow: 0 6px 14px -6px rgba(165, 180, 252, 0.55);
+  background-color: var(--fc-rose-soft);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-periwinkle-soft) 0%,
+    var(--fc-rose-soft) 55%,
+    var(--fc-peach-soft) 100%
+  );
+  border-color: var(--fc-border-rose);
+  color: var(--fc-ink);
+  box-shadow: 0 8px 18px -8px var(--fc-shadow-rose);
 }
 
 .fc-btn-mint:hover:not(:disabled) {
-  background-color: #ecfdf5;
-  border-color: #a7f3d0;
-  box-shadow: 0 6px 16px -6px rgba(110, 231, 183, 0.58);
+  background-color: var(--fc-mint);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-mint) 0%,
+    var(--fc-mint-soft) 55%,
+    var(--fc-butter) 100%
+  );
+  border-color: var(--fc-border-mint);
+  color: var(--fc-ink);
+  box-shadow: 0 8px 18px -8px var(--fc-shadow-mint);
 }
 
 .fc-btn-peach:hover:not(:disabled) {
-  background-color: #fff1e6;
-  border-color: #fed7aa;
-  box-shadow: 0 6px 16px -6px rgba(253, 186, 116, 0.58);
+  background-color: var(--fc-peach);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach) 0%,
+    var(--fc-peach-soft) 52%,
+    var(--fc-rose-soft) 100%
+  );
+  border-color: var(--fc-border-peach);
+  color: var(--fc-ink);
+  box-shadow: 0 8px 18px -8px var(--fc-shadow-peach);
 }
 
 .fc-tab {
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease,
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    background-image 200ms ease,
     color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 200ms ease;
 }
 
 .fc-tab:hover:not(:disabled) {
   transform: translateY(-1px);
-  background-color: #eef2ff;
-  color: #1e3a8a;
+  background-color: var(--fc-butter);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach-mist) 0%,
+    var(--fc-rose-mist) 100%
+  );
+  color: var(--fc-ink);
 }
 
 .fc-tab:active:not(:disabled) {
   transform: translateY(0) scale(0.97);
 }
 
-.fc-tab:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px #c7d2fe;
-}
-
 .fc-card {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms ease,
+    transform 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
     background-color 220ms ease,
-    box-shadow 220ms ease;
+    background-image 240ms ease,
+    box-shadow 240ms ease;
 }
 
 .fc-card:hover {
-  transform: translateY(-2px);
-  border-color: #c7d2fe;
-  background-color: #eceffb;
+  transform: translateY(-3px);
+  border-color: var(--fc-border-rose);
   box-shadow:
-    0 12px 26px -12px rgba(165, 180, 252, 0.58),
-    0 0 0 1px rgba(224, 231, 255, 0.8);
+    0 14px 28px -14px var(--fc-shadow-lavender),
+    0 0 0 2px rgba(243, 191, 208, 0.65);
 }
 
 .fc-card-soft {
@@ -308,76 +956,47 @@
 }
 
 .fc-card-soft:hover {
-  border-color: #c7d2fe;
-  box-shadow: 0 12px 28px -18px rgba(165, 180, 252, 0.62);
+  border-color: var(--fc-border-lavender);
+  box-shadow: 0 16px 34px -18px var(--fc-shadow-lavender);
 }
 
 .fc-card-mint:hover {
-  border-color: #a7f3d0;
-  background-color: #ecfdf5;
+  border-color: var(--fc-border-mint);
+  background-color: var(--fc-mint);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-mint) 0%,
+    var(--fc-butter) 100%
+  );
   box-shadow:
-    0 12px 24px -12px rgba(110, 231, 183, 0.52),
-    0 0 0 1px rgba(209, 250, 229, 0.85);
+    0 14px 26px -14px var(--fc-shadow-mint),
+    0 0 0 2px rgba(169, 223, 208, 0.72);
 }
 
 .fc-card-peach:hover {
-  border-color: #fed7aa;
-  background-color: #fdf1e6;
+  border-color: var(--fc-border-peach);
+  background-color: var(--fc-peach);
+  background-image: linear-gradient(
+    135deg,
+    var(--fc-peach) 0%,
+    var(--fc-rose-soft) 100%
+  );
   box-shadow:
-    0 12px 24px -12px rgba(253, 186, 116, 0.52),
-    0 0 0 1px rgba(255, 237, 213, 0.85);
-}
-
-.fc-dropzone {
-  transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms ease,
-    background-color 200ms ease,
-    box-shadow 200ms ease;
-}
-
-.fc-dropzone:hover {
-  transform: translateY(-1px);
-  border-color: #93c5fd;
-  background-color: #eef2ff;
-  box-shadow: 0 10px 24px -14px rgba(147, 197, 253, 0.72);
-}
-
-.fc-dropzone:focus-visible {
-  outline: none;
-  border-color: #93c5fd;
-  background-color: #eef2ff;
-  box-shadow: 0 0 0 4px rgba(224, 231, 255, 0.95);
-}
-
-.fc-input {
-  transition:
-    border-color 180ms ease,
-    box-shadow 200ms ease,
-    background-color 180ms ease;
-}
-
-.fc-input:hover:not(:disabled) {
-  border-color: #bfdbfe;
-  background-color: #edf1fa;
-}
-
-.fc-input:focus {
-  outline: none;
-  border-color: #93c5fd;
-  background-color: #eaedf9;
-  box-shadow: 0 0 0 4px rgba(224, 231, 255, 0.95);
+    0 14px 26px -14px var(--fc-shadow-peach),
+    0 0 0 2px rgba(246, 214, 154, 0.72);
 }
 
 .fc-nav-link {
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
     color 180ms ease,
-    border-color 200ms ease;
+    border-color 200ms ease,
+    background-color 200ms ease;
 }
 
 .fc-nav-link:hover {
   transform: translateY(-1px);
+  color: var(--fc-ink);
 }
 
 .fc-brand {
@@ -394,31 +1013,75 @@
   transform: scale(0.97);
 }
 
+/* History Rows — delicate alternating pastel rows + vibrant hover sweep */
 .fc-row {
   transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    background-color 200ms ease,
+    background-image 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.fc-row:nth-child(odd) {
+  background-color: rgba(185, 201, 245, 0.28);
+}
+
+.fc-row:nth-child(even) {
+  background-color: rgba(169, 223, 208, 0.26);
 }
 
 .fc-row:hover {
-  background-color: #eef2ff;
-  box-shadow: inset 3px 0 0 #a5b4fc;
+  background-color: var(--fc-rose-soft);
+  background-image: linear-gradient(
+    90deg,
+    var(--fc-rose-soft) 0%,
+    var(--fc-lavender-soft) 48%,
+    var(--fc-peach-mist) 100%
+  );
+  box-shadow: inset 4px 0 0 var(--fc-border-rose);
 }
 
 .fc-accordion-btn {
   transition:
-    background-color 180ms ease,
+    background-color 200ms ease,
+    background-image 200ms ease,
     color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 200ms ease;
 }
 
 .fc-accordion-btn:hover {
-  background-color: #eef2ff;
-  color: #1e3a8a;
-  box-shadow: inset 3px 0 0 #c7d2fe;
+  background-color: var(--fc-periwinkle-soft);
+  background-image: linear-gradient(
+    90deg,
+    var(--fc-periwinkle-soft) 0%,
+    var(--fc-lavender-soft) 50%,
+    var(--fc-rose-soft) 100%
+  );
+  color: var(--fc-ink);
+  box-shadow: inset 4px 0 0 var(--fc-focus-ring);
 }
 
+/* ==========================================================================
+   Accessible Keyboard Focus Indicators (Never Removed)
+   ========================================================================== */
+:where(button, a, summary, [role="button"], [role="tab"], [tabindex]):focus-visible,
+.fc-btn:focus-visible,
+.fc-tab:focus-visible,
+.fc-nav-link:focus-visible,
+.fc-brand:focus-visible,
+.fc-accordion-btn:focus-visible {
+  outline: 3px solid var(--fc-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--fc-focus-halo);
+}
+
+/* ==========================================================================
+   Reduced Motion Respect
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .min-h-screen.bg-\[\#F0F2FA\],
+  .bg-\[\#F0F2FA\],
   .fc-dot,
   .fc-enter,
   .fc-enter-delayed,
@@ -429,12 +1092,14 @@
   .fc-progress-shimmer,
   .fc-progress-fill-active::after,
   .fc-stage-active,
-  .fc-skeleton {
+  .fc-skeleton,
+  button.bg-\[\#1D4ED8\]:hover:not(:disabled),
+  a.bg-\[\#1D4ED8\]:hover {
     animation: none !important;
   }
 
   .fc-dot {
-    opacity: 0.75;
+    opacity: 0.78;
   }
 
   .fc-btn,
@@ -447,6 +1112,7 @@
   .fc-brand,
   .fc-row,
   .fc-accordion-btn,
+  .fc-ring-in,
   .fc-progress-fill {
     transition: none !important;
     transform: none !important;
@@ -460,8 +1126,8 @@
   .fc-dropzone:hover,
   .fc-nav-link:hover,
   .fc-brand:hover,
-  .fc-brand:active {
+  .fc-brand:active,
+  .fc-ring-in:hover {
     transform: none !important;
   }
 }
-
