@@ -28,6 +28,18 @@ import {
 
 type NavTab = 'verify' | 'history' | 'methodology';
 
+const API_BASE_URL = (
+  typeof import.meta.env.VITE_API_BASE_URL === 'string'
+    ? import.meta.env.VITE_API_BASE_URL
+    : ''
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
 interface RouteParams {
   tab: NavTab;
   reportId: string | null;
@@ -137,7 +149,7 @@ function FactCheckApp() {
 
   // Fetch backend readiness
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && data.ok) setHealth(data);
@@ -494,7 +506,7 @@ function FactCheckApp() {
     };
 
     try {
-      const response = await fetch('/api/verify/stream', {
+      const response = await fetch(apiUrl('/api/verify/stream'), {
         method: 'POST',
         body: formData,
         credentials: 'same-origin',
@@ -509,7 +521,7 @@ function FactCheckApp() {
           fr.onerror = () => reject(new Error('Could not read selected image file.'));
           fr.readAsDataURL(imageFile);
         });
-        const fallbackRes = await fetch('/api/verify', {
+        const fallbackRes = await fetch(apiUrl('/api/verify'), {
           method: 'POST',
           credentials: 'same-origin',
           signal: controller.signal,
@@ -663,7 +675,7 @@ function FactCheckApp() {
       let probeRedirected = false;
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const probe = await fetch('/api/health', {
+          const probe = await fetch(apiUrl('/api/health'), {
             method: 'GET',
             credentials: 'same-origin',
             cache: 'no-store',
@@ -726,7 +738,7 @@ function FactCheckApp() {
         };
 
         const tryJsonEndpoint = async (init: RequestInit): Promise<boolean> => {
-          const fallbackRes = await fetch('/api/verify', {
+          const fallbackRes = await fetch(apiUrl('/api/verify'), {
             method: 'POST',
             credentials: 'same-origin',
             signal: controller.signal,

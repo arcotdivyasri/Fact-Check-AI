@@ -31,12 +31,38 @@ app.set('trust proxy', 1);
 
 app.use(express.json({ limit: '12mb' }));
 
-// Security headers & lightweight request logging for API responses
+const allowedCorsOrigins = new Set(
+  (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
+
+// Security headers, env-gated CORS allowlist & lightweight request logging for API responses
 app.use('/api', (req, res, next) => {
   const start = Date.now();
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cache-Control', 'no-store');
+
+  if (allowedCorsOrigins.size > 0) {
+    const rawOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+    const normalizedOrigin = rawOrigin.trim().replace(/\/+$/, '');
+    const isAllowed = Boolean(normalizedOrigin) && allowedCorsOrigins.has(normalizedOrigin);
+
+    if (isAllowed) {
+      res.setHeader('Access-Control-Allow-Origin', normalizedOrigin);
+      res.append('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    }
+
+    if (req.method === 'OPTIONS') {
+      res.status(isAllowed ? 204 : 403).end();
+      return;
+    }
+  }
+
   res.on('finish', () => {
     console.log(`[API] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start}ms)`);
   });
