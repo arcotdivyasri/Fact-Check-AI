@@ -1,0 +1,6 @@
+{
+  "name": "FACTCHECK AI",
+  "description": "Multimodal Misinformation Detection and Fact Verification System combining computer vision, EXIF metadata analysis, OCR, factual claim extraction, web evidence retrieval, and explainable verification verdicts.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

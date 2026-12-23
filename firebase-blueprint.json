@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "A saved snapshot of a completed multimodal or text-only fact-verification analysis owned by an authenticated user. Uploaded image binaries are never stored.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique verification identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who ran this verification.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submissionType": {
+          "type": "string",
+          "description": "Input mode used for verification.",
+          "enum": ["image_text", "text_only"]
+        },
+        "submittedText": {
+          "type": "string",
+          "description": "User-submitted claim, question, or caption text.",
+          "maxLength": 4000
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether an image was uploaded during verification (binary is not persisted)."
+        },
+        "imageMimeType": {
+          "type": "string",
+          "description": "MIME type of the analyzed image, if any.",
+          "maxLength": 64
+        },
+        "imageDimensions": {
+          "type": "string",
+          "description": "Pixel dimensions of the analyzed image or Not Available.",
+          "maxLength": 64
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Final evidence-based verification verdict.",
+          "enum": ["TRUE", "MISLEADING", "FALSE", "INSUFFICIENT EVIDENCE"]
+        },
+        "confidenceScore": {
+          "type": "integer",
+          "description": "Evidence-based confidence indicator from 0 to 100."
+        },
+        "directAnswer": {
+          "type": "string",
+          "description": "Concise direct natural-language answer to the user's question when applicable.",
+          "maxLength": 400
+        },
+        "inputIntent": {
+          "type": "string",
+          "description": "Detected intent classification of the input.",
+          "enum": ["factual_question", "factual_statement", "opinion", "ambiguous", "visual_only"]
+        },
+        "primarySubject": {
+          "type": "string",
+          "description": "Main canonical entity/topic anchor extracted from the query.",
+          "maxLength": 160
+        },
+        "normalizedClaim": {
+          "type": "string",
+          "description": "Normalized factual claim derived from the user's input.",
+          "maxLength": 600
+        },
+        "evidenceBasis": {
+          "type": "string",
+          "description": "Primary basis supporting the verification verdict.",
+          "enum": ["external_evidence", "model_knowledge", "multimodal_analysis", "insufficient_evidence"]
+        },
+        "searchProvider": {
+          "type": "string",
+          "description": "External retrieval provider summary.",
+          "maxLength": 120
+        },
+        "summaryExplanation": {
+          "type": "string",
+          "description": "Explainable rationale detailing why the verdict was produced.",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "verdictRationale": {
+          "type": "array",
+          "description": "Key rationale bullet points tying evidence to the verdict (max 10)."
+        },
+        "accurateElements": {
+          "type": "array",
+          "description": "Parts of the claim that are accurate or supported (max 8)."
+        },
+        "misleadingElements": {
+          "type": "array",
+          "description": "Parts of the claim that distort context or are inaccurate (max 8)."
+        },
+        "limitations": {
+          "type": "array",
+          "description": "Limitations and missing information noted during verification (max 15)."
+        },
+        "searchStatus": {
+          "type": "string",
+          "description": "Availability status of external web evidence retrieval.",
+          "enum": ["available", "partial", "unavailable"]
+        },
+        "visualAnalysis": {
+          "type": "object",
+          "description": "Structured Gemini vision analysis findings when an image was provided."
+        },
+        "exifMetadata": {
+          "type": "object",
+          "description": "Extracted EXIF metadata fields with unavailable entries marked Not Available."
+        },
+        "ocrSummary": {
+          "type": "object",
+          "description": "Tesseract.js OCR extraction summary when an image was provided."
+        },
+        "claimAnalysis": {
+          "type": "object",
+          "description": "Extracted factual claims, named entities, keywords, dates, locations, and filtered opinions."
+        },
+        "evidenceComparison": {
+          "type": "object",
+          "description": "Cross-modal discrepancy and consistency comparison across all available signals."
+        },
+        "mostRelevantEvidence": {
+          "type": "object",
+          "description": "Single highest-ranked relevant evidence source snapshot."
+        },
+        "supportingEvidence": {
+          "type": "array",
+          "description": "Retrieved web sources supporting key claims (max 15)."
+        },
+        "contradictingEvidence": {
+          "type": "array",
+          "description": "Retrieved web sources contradicting key claims (max 15)."
+        },
+        "neutralEvidence": {
+          "type": "array",
+          "description": "Retrieved contextual or neutral web sources (max 15)."
+        },
+        "shareToken": {
+          "type": "string",
+          "description": "Optional cryptographically random capability token pointing to /sharedReports/{shareToken}.",
+          "minLength": 24,
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was persisted."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "submissionType",
+        "submittedText",
+        "hasImage",
+        "imageMimeType",
+        "imageDimensions",
+        "verdict",
+        "confidenceScore",
+        "summaryExplanation",
+        "limitations",
+        "searchStatus",
+        "supportingEvidence",
+        "contradictingEvidence",
+        "neutralEvidence",
+        "createdAt"
+      ]
+    },
+    "SharedReport": {
+      "title": "SharedReport",
+      "description": "An immutable, non-PII, read-only public snapshot of a verification report intentionally shared via an unguessable capability token.",
+      "type": "object",
+      "properties": {
+        "shareToken": {
+          "type": "string",
+          "description": "Cryptographically random capability token matching the document ID.",
+          "minLength": 32,
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceVerificationId": {
+          "type": "string",
+          "description": "ID of the owner's source verification record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner who created the share link (never rendered publicly).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submissionType": {
+          "type": "string",
+          "enum": ["image_text", "text_only"]
+        },
+        "submittedText": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "hasImage": { "type": "boolean" },
+        "imageMimeType": { "type": "string", "maxLength": 64 },
+        "imageDimensions": { "type": "string", "maxLength": 64 },
+        "verdict": {
+          "type": "string",
+          "enum": ["TRUE", "MISLEADING", "FALSE", "INSUFFICIENT EVIDENCE"]
+        },
+        "confidenceScore": { "type": "integer" },
+        "directAnswer": { "type": "string", "maxLength": 400 },
+        "inputIntent": {
+          "type": "string",
+          "enum": ["factual_question", "factual_statement", "opinion", "ambiguous", "visual_only"]
+        },
+        "primarySubject": { "type": "string", "maxLength": 160 },
+        "normalizedClaim": { "type": "string", "maxLength": 600 },
+        "evidenceBasis": {
+          "type": "string",
+          "enum": ["external_evidence", "model_knowledge", "multimodal_analysis", "insufficient_evidence"]
+        },
+        "summaryExplanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "verdictRationale": { "type": "array" },
+        "accurateElements": { "type": "array" },
+        "misleadingElements": { "type": "array" },
+        "limitations": { "type": "array" },
+        "searchStatus": {
+          "type": "string",
+          "enum": ["available", "partial", "unavailable"]
+        },
+        "visualAnalysis": { "type": "object" },
+        "exifMetadata": { "type": "object" },
+        "ocrSummary": { "type": "object" },
+        "evidenceComparison": { "type": "object" },
+        "mostRelevantEvidence": { "type": "object" },
+        "supportingEvidence": { "type": "array" },
+        "contradictingEvidence": { "type": "array" },
+        "neutralEvidence": { "type": "array" },
+        "verifiedAt": { "type": "string", "maxLength": 64 },
+        "sharedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shareToken",
+        "sourceVerificationId",
+        "ownerId",
+        "submissionType",
+        "submittedText",
+        "hasImage",
+        "imageMimeType",
+        "imageDimensions",
+        "verdict",
+        "confidenceScore",
+        "summaryExplanation",
+        "limitations",
+        "searchStatus",
+        "supportingEvidence",
+        "contradictingEvidence",
+        "neutralEvidence",
+        "verifiedAt",
+        "sharedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/VerificationRecord" },
+      "description": "Private verification history records strictly isolated per authenticated owner."
+    },
+    "/sharedReports/{shareToken}": {
+      "schema": { "$ref": "#/entities/SharedReport" },
+      "description": "Read-only shared verification snapshots accessed strictly by exact unguessable capability token (list is denied)."
+    }
+  }
+}
